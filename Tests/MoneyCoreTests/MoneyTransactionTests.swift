@@ -1,5 +1,5 @@
 //
-//  TransactionTests.swift
+//  MoneyTransactionTests.swift
 //  MoneyCore
 //
 //  Created by Mousa, Anastasia on 2/12/26.
@@ -12,7 +12,7 @@ import Testing
 @Test
 func createsExpenseTransaction() {
     let money = Money(amount: 42.50, currency: .eur)
-    let transaction = Transaction(amount: money, date: Date(), type: .expense, category: .groceries, note: "Weekly groceries")
+    let transaction = MoneyTransaction(amount: money, date: Date(), type: .expense, category: .groceries, note: "Weekly groceries")
 
     #expect(transaction.amount == money)
     #expect(transaction.type == .expense)
@@ -23,7 +23,7 @@ func createsExpenseTransaction() {
 @Test
 func createsIncomeTransaction() {
     let money = Money(amount: 2500, currency: .eur)
-    let transaction = Transaction(amount: money, date: Date(), type: .income, category: .salary)
+    let transaction = MoneyTransaction(amount: money, date: Date(), type: .income, category: .salary)
 
     #expect(transaction.type == .income)
     #expect(transaction.category == .salary)
