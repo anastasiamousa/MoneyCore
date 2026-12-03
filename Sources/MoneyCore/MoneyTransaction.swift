@@ -1,5 +1,5 @@
 //
-//  Transaction.swift
+//  MoneyTransaction.swift
 //  MoneyCore
 //
 //  Created by Mousa, Anastasia on 2/12/26.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-public struct Transaction: Equatable, Identifiable, Sendable {
+public struct MoneyTransaction: Equatable, Identifiable, Sendable {
     public let id: UUID
     public let amount: Money
     public let date: Date

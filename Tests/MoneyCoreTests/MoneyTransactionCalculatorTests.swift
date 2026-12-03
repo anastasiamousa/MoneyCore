@@ -1,5 +1,5 @@
 //
-//  TransactionCalculatorTests.swift
+//  MoneyTransactionCalculatorTests.swift
 //  MoneyCore
 //
 //  Created by Mousa, Anastasia on 2/12/26.
@@ -12,8 +12,8 @@ import Testing
 @Test
 func calculatesTotalIncome() {
     let transactions = [
-        Transaction(amount: Money(amount: 2000, currency: .eur), date: Date(), type: .income,category: .salary),
-        Transaction(amount: Money(amount: 500, currency: .eur), date: Date(), type: .income, category: .other)
+        MoneyTransaction(amount: Money(amount: 2000, currency: .eur), date: Date(), type: .income,category: .salary),
+        MoneyTransaction(amount: Money(amount: 500, currency: .eur), date: Date(), type: .income, category: .other)
     ]
 
     let calculator = TransactionCalculator()
@@ -27,8 +27,8 @@ func calculatesTotalIncome() {
 @Test
 func calculatesTotalExpenses() {
     let transactions = [
-        Transaction(amount: Money(amount: 50, currency: .eur), date: Date(), type: .expense, category: .groceries),
-        Transaction(amount: Money(amount: 20, currency: .eur), date: Date(), type: .expense, category: .transport)
+        MoneyTransaction(amount: Money(amount: 50, currency: .eur), date: Date(), type: .expense, category: .groceries),
+        MoneyTransaction(amount: Money(amount: 20, currency: .eur), date: Date(), type: .expense, category: .transport)
     ]
 
     let calculator = TransactionCalculator()
@@ -41,8 +41,8 @@ func calculatesTotalExpenses() {
 @Test
 func calculatesBalance() {
     let transactions = [
-        Transaction(amount: Money(amount: 1000, currency: .eur), date: Date(), type: .income, category: .salary),
-        Transaction(amount: Money(amount: 300, currency: .eur), date: Date(), type: .expense, category: .bills)
+        MoneyTransaction(amount: Money(amount: 1000, currency: .eur), date: Date(), type: .income, category: .salary),
+        MoneyTransaction(amount: Money(amount: 300, currency: .eur), date: Date(), type: .expense, category: .bills)
     ]
 
     let calculator = TransactionCalculator()
@@ -55,8 +55,8 @@ func calculatesBalance() {
 @Test
 func ignoresTransactionsFromOtherCurrencies() {
     let transactions = [
-        Transaction(amount: Money(amount: 1000, currency: .eur), date: Date(), type: .income, category: .salary),
-        Transaction(amount: Money(amount: 500, currency: .usd), date: Date(), type: .income, category: .other)
+        MoneyTransaction(amount: Money(amount: 1000, currency: .eur), date: Date(), type: .income, category: .salary),
+        MoneyTransaction(amount: Money(amount: 500, currency: .usd), date: Date(), type: .income, category: .other)
     ]
 
     let calculator = TransactionCalculator()
